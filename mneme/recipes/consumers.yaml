@@ -396,34 +396,16 @@ consumers:
   issue: kostadis/mytools#123
 - name: skill.staged-consistency
   repo: ~/.claude/skills
-  entry: staged-consistency/SKILL.md:43-57
+  entry: staged-consistency/SKILL.md
   kinds:
   - summaries
   - grounding
   - party
   - prep
-  mode: independent
-  via: ls -t summaries/ plus hardcoded docs.
-  reads:
-  - docs/entity_registry.yaml
-  - docs/party.md
-  - notes/vtt_transcription_corrections.md
-  - notes/vtt_known_additions.md
-  - docs/campaign_state.md
-  - docs/world_state.md
-  - docs/chapters/*.md
-  - notes/session_prep/*.md
-  - notes/sessions/**
-  - summaries/*/gm-assist.md
-  - summaries/*/gm-assist-update.md
-  - summaries/*/session-summary.md
-  - summaries/*/scene_extractions/*.md
-  - summaries/*/scene_extractions_new/*.md
-  - summaries/*/narration/*.md
-  - summaries/*/consistency_*stage*.sources.yaml
-  - summaries/*/.cg/activity.jsonl
-  - config/config.yaml
-  issue: kostadis/mytools#87
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py grounding party prep summaries`; stage checks delegate context selection and preflight to consistency-check.'
+  other: Selected session directory and stage artifacts, transcripts, manifests, activity log, campaign config, entity registry and VTT glossaries.
+  issue: kostadis/mytools#124
 - name: skill.gmassist-precheck
   repo: ~/.claude/skills
   entry: gmassist-precheck/SKILL.md:20-33
