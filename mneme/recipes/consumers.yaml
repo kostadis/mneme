@@ -408,247 +408,151 @@ consumers:
   issue: kostadis/mytools#124
 - name: skill.gmassist-precheck
   repo: ~/.claude/skills
-  entry: gmassist-precheck/SKILL.md:20-33
+  entry: gmassist-precheck/SKILL.md
   kinds:
-  - summaries
   - party
-  mode: independent
-  via: ls -t summaries/, --party docs/party.md.
-  reads:
-  - summaries/*/gm-assist.md
-  - docs/party.md
-  issue: kostadis/mytools#87
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py party`'
+  other: 'Selected session recap and transcript.'
+  issue: kostadis/mytools#125
 - name: skill.scene-extract
   repo: ~/.claude/skills
-  entry: scene-extract/SKILL.md:19-24, 128
+  entry: scene-extract/SKILL.md
   kinds:
-  - summaries
   - party
-  - npcs
-  mode: independent
-  via: ls -t summaries/ plus hardcoded paths.
-  reads:
-  - summaries/*/session-summary.md
-  - docs/party.md
-  - config/party.yaml
-  - config/players.yaml
-  - config/session_doc.yaml
-  - summaries/*/players.session.yaml
-  issue: kostadis/mytools#87
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py party`'
+  other: 'Selected Stage 1 summary, transcript, session player map and campaign config.'
+  issue: kostadis/mytools#126
 - name: skill.session-doc-run
   repo: ~/.claude/skills
   entry: session-doc-run/SKILL.md
   kinds:
   - party
-  mode: independent
-  via: Hardcoded.
-  reads:
-  - docs/party.md
-  - config/party.yaml
-  - config/players.yaml
-  - config/session_doc.yaml
-  - summaries/*/gm-assist.md
-  - summaries/*/players.session.yaml
-  issue: kostadis/mytools#87
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py party`'
+  other: 'Selected session recap, player map and campaign config.'
+  issue: kostadis/mytools#127
 - name: skill.grounding-refresh
   repo: ~/.claude/skills
-  entry: grounding-refresh/SKILL.md:39, 62-75
+  entry: grounding-refresh/SKILL.md
   kinds:
   - summaries
   - grounding
+  - party
   - prep
-  mode: independent
-  via: Hardcoded --summaries-dir docs/summaries.
-  reads:
-  - docs/summaries/*.md
-  - docs/summary_native/**
-  - docs/thread_registry.yaml
-  - docs/world_state.md
-  - docs/campaign_state.md
-  - docs/party.md
-  - docs/planning.md
-  - docs/canon_events_timeline.md
-  - docs/reference/**
-  - docs/grounding/**
-  - docs/entity_registry.yaml
-  - docs/authority/**
-  - docs/reviews/**
-  - notes/session_prep/*
-  - notes/batch_rulings_*
-  - config/config.yaml
-  - config/grounding.yaml
-  - docs/grounding_patches.md
-  issue: kostadis/mytools#87
+  - npcs
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py summaries grounding party prep npcs`'
+  other: 'Config, registries, authority, reviews, workflow records and managed publication paths.'
+  issue: kostadis/mytools#128
 - name: skill.chapter-enhance
   repo: ~/.claude/skills
-  entry: chapter-enhance/SKILL.md:61-62
+  entry: chapter-enhance/SKILL.md
   kinds:
   - summaries
-  mode: independent
-  via: Glob / newest summaries/<date>.
-  reads:
-  - docs/chapters/chapter_*.md
-  - summaries/*/session-summary.md
-  - docs/chapter_provenance.md
-  - docs/entity_registry.yaml
-  - summaries/attempts/haiku/**
-  - summaries/attempts/dgx-deep-seek/**
-  - summaries/attempts/hand-edited/**
-  other: docs/chapters
-  issue: kostadis/mytools#87
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py summaries`'
+  other: 'Selected unrecorded chapter prose, provenance, registry and attempts.'
+  issue: kostadis/mytools#129
 - name: skill.chapter-summarise
   repo: ~/.claude/skills
-  entry: chapter-summarise/SKILL.md:95
-  kinds: []
-  mode: independent
-  via: Glob docs/chapters/chapter_*.md.
-  reads:
-  - docs/chapters/chapter_*.md
-  - docs/*.md
-  other: docs/chapters
-  note: Reads chapters, not a declared kind today.
-  issue: kostadis/mytools#87
+  entry: chapter-summarise/SKILL.md
+  kinds:
+  - summaries
+  - prep
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py summaries prep`'
+  other: 'Selected unrecorded chapter prose, recording inputs and named workflow files.'
+  issue: kostadis/mytools#130
 - name: skill.vtt-spell-pass
   repo: ~/.claude/skills
-  entry: vtt-spell-pass/SKILL.md:66-73
+  entry: vtt-spell-pass/SKILL.md
   kinds:
-  - summaries
   - npcs
-  mode: independent
-  via: Glob summaries/*/[Gg][Mm][Tt]*.vtt; hardcoded docs/npcs/ and the notes glossary.
-  reads:
-  - summaries/*/[Gg][Mm][Tt]*.vtt
-  - notes/vtt_transcription_corrections.md
-  - docs/npcs/*.md
-  - docs/entity_registry.yaml
-  - docs/entity_inventory.md
-  - notes/proper_nouns_adventure.txt
-  - notes/vtt_known_additions.md
-  - notes/session_start_trims.json
-  - notes/.vtt_spell_pass_state.json
-  other: notes glossary, session VTTs
-  issue: kostadis/mytools#87
-- name: skill.session-summary-consistency
-  repo: ~/.claude/skills
-  entry: session-summary-consistency/SKILL.md:15-17, 42
-  kinds:
-  - summaries
-  mode: independent
-  via: Walks up from cwd to find the glossary; hardcoded.
-  reads:
-  - summaries/*/scene_extractions_new/*.md
-  - summaries/*/scene_extractions/*.md
-  - notes/vtt_transcription_corrections.md
-  - docs/entity_registry.yaml
-  - docs/entity_inventory.md
-  other: notes glossary
-  issue: kostadis/mytools#87
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py npcs`'
+  other: 'Session VTT, registry, inventory, glossaries and spell-pass state.'
+  issue: kostadis/mytools#131
 - name: skill.voice-smooth
   repo: ~/.claude/skills
-  entry: voice-smooth/SKILL.md:112
+  entry: voice-smooth/SKILL.md
   kinds:
   - npcs
   - prep
-  mode: independent
-  via: Hardcoded dirs (notes/session_prep/, notes/sessions/).
-  reads:
-  - summaries/*/scene_extractions/*.md
-  - summaries/*/scene_extractions_new/*.md
-  - config/party.yaml
-  - voice/*.md
-  - voice/_genre.md
-  - docs/npcs/*.md
-  - notes/session_prep/*
-  - notes/sessions/*
-  - notes/vtt_transcription_corrections.md
-  issue: kostadis/mytools#87
-- name: skill.scrub / no-mech
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py npcs prep`'
+  other: 'Selected scene extractions, voice profiles, genre, party config and VTT glossary.'
+  issue: kostadis/mytools#133
+- name: skill.scrub
   repo: ~/.claude/skills
-  entry: scrub/SKILL.md:104-107; no-mech/SKILL.md:105-110
+  entry: scrub/SKILL.md
   kinds:
   - party
-  - summaries
-  mode: independent
-  via: Hardcoded; 'most recent date'. Uses party.md to detect the campaign root.
-  reads:
-  - summaries/*/narration/session_doc_scene_*.md
-  - docs/party.md
-  - config/party.yaml
-  - config/players.yaml
-  - notes/scrub_register_policy.md
-  - notes/.scrub_state.json
-  - notes/scrub_protect.txt
-  - summaries/*/scene_extractions_smoothed/*.md
-  - summaries/*/plan.md
-  other: notes/ policy
-  issue: kostadis/mytools#87
-- name: skill.dossier-merge
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py party`'
+  other: 'Selected narration, campaign config, scrub policy and scrub state.'
+  issue: kostadis/mytools#134
+- name: skill.no-mech
   repo: ~/.claude/skills
-  entry: dossier-merge/SKILL.md:16-25
+  entry: no-mech/SKILL.md
   kinds:
-  - npcs
-  mode: independent
-  via: Path given as an argument (usually docs/npcs/).
-  reads:
-  - docs/npcs/*.md
-  - docs/planning_extractions/*.md
-  - ui_config.yaml
-  other: docs/planning_extractions
-  issue: kostadis/mytools#87
-- name: skill.entity-triage / ensemble-alias-review / module-inventory / voice-critic
+  - party
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py party`'
+  other: 'Selected smoothed scenes and narration or re-narration plan, campaign config and scrub policy.'
+  issue: kostadis/mytools#134
+- name: skill.entity-triage
   repo: ~/.claude/skills
-  entry: ensemble-alias-review/SKILL.md:118-120; voice-critic/SKILL.md:42
+  entry: entity-triage/SKILL.md
   kinds:
   - party
   - grounding
-  mode: independent
-  via: Hardcoded; module-inventory reads grounding only as pointers.
-  reads:
-  - docs/entity_registry.yaml
-  - docs/party.yaml
-  - config/party.yaml
-  - docs/party.md
-  - docs/world_state.md
-  - docs/planning.md
-  - docs/npcs/*.md
-  - docs/ensemble/state_dossiers/*.md
-  - docs/ensemble/.alias_decisions.json
-  - docs/ensemble/aliases.json
-  - notes/vtt_transcription_corrections.md
-  - notes/vtt_known_additions.md
-  - voice/*.md
-  - examples/*.md
-  - config/session_doc.yaml
-  - summaries/*/narration/session_doc_scene_*.md
-  - docs/background/*glossary*.md
-  - docs/background/*inventory*.md
-  - docs/background/*
-  other: notes glossaries
-  note: Four skills in one row; split if they differ.
-  issue: kostadis/mytools#87
+  - npcs
+  - summaries
+  mode: toc
+  via: 'Shared corpus helper for manual lookups and the bounded triage queue.'
+  other: 'Entity registry, glossaries, configuration, ensemble data and session extractions.'
+  issue: kostadis/mytools#136
+- name: skill.ensemble-alias-review
+  repo: ~/.claude/skills
+  entry: ensemble-alias-review/SKILL.md
+  kinds:
+  - party
+  - grounding
+  - npcs
+  - summaries
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py party grounding npcs summaries`'
+  other: 'Ensemble outputs and alias decisions, registry, campaign config and glossaries.'
+  issue: kostadis/mytools#137
+- name: skill.module-inventory
+  repo: ~/.claude/skills
+  entry: module-inventory/SKILL.md
+  kinds:
+  - grounding
+  mode: toc
+  via: 'Shared corpus helper for optional grounding pointers and the campaign-specific background kind.'
+  other: 'Explicit module source, generated inventory and scratch files.'
+  issue: kostadis/mytools#138
+- name: skill.voice-critic
+  repo: ~/.claude/skills
+  entry: voice-critic/SKILL.md
+  kinds:
+  - party
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py party`'
+  other: 'Selected narration, session config, voice profiles, style examples and genre rules.'
+  issue: kostadis/mytools#139
 - name: skill.voice-examples
   repo: ~/.claude/skills
-  entry: voice-examples/SKILL.md:27-29
+  entry: voice-examples/SKILL.md
   kinds:
   - summaries
-  mode: independent
-  via: <campaign>/summaries/ plus glob chapter_*.md / summary_*.md.
-  reads:
-  - docs/chapters/chapter_*.md
-  - summaries/**/*.md
-  - summaries.md
-  - summary_*.md
-  issue: kostadis/mytools#87
-- name: skill.mempalace-campaign
-  repo: ~/.claude/skills
-  entry: mempalace-campaign/SKILL.md:35-70
-  kinds: []
-  mode: independent
-  via: Directory survey; it builds the mempalace.
-  reads: []
-  other: everything
-  note: A builder, not a reader. Probably 'not a consumer', or superseded by mneme.
-  issue: kostadis/mytools#87
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py summaries`'
+  other: 'Voice profile and generated exemplars.'
+  issue: kostadis/mytools#140
 - name: skill.campaign-recall
   repo: ~/.claude/skills
   entry: campaign-recall/SKILL.md:33-44

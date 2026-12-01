@@ -28,10 +28,10 @@ def _write(tmp_path, entries, schema=1):
     return p
 
 
-def test_shipped_file_parses_with_52_entries_and_split():
+def test_shipped_file_parses_with_53_entries_and_split():
     rows = cons.load()
-    assert len(rows) == 52
-    assert Counter(c.mode for c in rows) == {"independent": 46, "palace": 2, "toc": 3, "brief": 1}
+    assert len(rows) == 53
+    assert Counter(c.mode for c in rows) == {"independent": 32, "palace": 2, "toc": 18, "brief": 1}
 
 
 def test_arc_triggers_row_reads_the_arcs_kind_through_the_toc():
