@@ -383,38 +383,17 @@ consumers:
   issue: kostadis/mytools#87
 - name: skill.consistency-check
   repo: ~/.claude/skills
-  entry: consistency-check/SKILL.md:68, 113-130, 177-179
+  entry: consistency-check/SKILL.md
   kinds:
   - grounding
   - party
   - prep
   - npcs
-  mode: independent
-  via: Config for canon; ls/find/grep sweep of notes/ that the GM confirms.
-  reads:
-  - docs/campaign_state.md
-  - docs/world_state.md
-  - docs/entity_registry.yaml
-  - docs/party.md
-  - notes/vtt_transcription_corrections.md
-  - notes/vtt_known_additions.md
-  - notes/session_prep/*.md
-  - notes/sessions/**
-  - notes/prep/*
-  - notes/canon/*
-  - notes/threads/*
-  - notes/npcs/*
-  - docs/npcs/*.md
-  - notes/handouts/*
-  - notes/*.md
-  - docs/planning.md
-  - docs/recent_events.md
-  - docs/chapters/*.md
-  - summaries/*/gm-assist.md
-  - summaries/*/session-summary.md
-  - config/config.yaml
-  other: notes/vtt_* glossaries
-  issue: kostadis/mytools#87
+  - summaries
+  mode: toc
+  via: '`_shared/corpus/corpus_files.py grounding party prep npcs summaries`; configured grounding inputs must resolve to declared grounding paths.'
+  other: Campaign config, entity registry, VTT glossaries, explicit target and per-session source recap, transcripts, run logs and manifests.
+  issue: kostadis/mytools#123
 - name: skill.staged-consistency
   repo: ~/.claude/skills
   entry: staged-consistency/SKILL.md:43-57
