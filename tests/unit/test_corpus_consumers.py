@@ -31,7 +31,7 @@ def _write(tmp_path, entries, schema=1):
 def test_shipped_file_parses_with_53_entries_and_split():
     rows = cons.load()
     assert len(rows) == 53
-    assert Counter(c.mode for c in rows) == {"independent": 32, "palace": 2, "toc": 18, "brief": 1}
+    assert Counter(c.mode for c in rows) == {"independent": 31, "palace": 2, "toc": 18, "brief": 2}
 
 
 def test_arc_triggers_row_reads_the_arcs_kind_through_the_toc():
