@@ -365,22 +365,15 @@ consumers:
   issue: kostadis/mytools#87
 - name: skill.campaign-chapter-review
   repo: ~/.claude/skills
-  entry: campaign-chapter-review/SKILL.md:20-23
+  entry: campaign-chapter-review/SKILL.md
   kinds:
   - grounding
   - party
   - summaries
-  mode: independent
-  via: Hardcoded CAMPAIGN_ROOT/docs/*.md.
-  reads:
-  - docs/campaign_state.md
-  - docs/world_state.md
-  - docs/party.md
-  - docs/planning.md
-  - voice/*.md
-  - examples/*.md
-  - summaries/*/*.md
-  issue: kostadis/mytools#87
+  mode: brief
+  via: '`_shared/corpus/corpus_files.py --brief`; searches the palace and checks evidence paths against the helper''s per-kind file lists.'
+  other: user-supplied chapter, voice guides, prose examples
+  issue: kostadis/mytools#122
 - name: skill.consistency-check
   repo: ~/.claude/skills
   entry: consistency-check/SKILL.md
